@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <!-- Conexión JDBC (127.0.0.1 evita el error de token en Windows) -->
+        <property name="hibernate.connection.driver_class">org.mariadb.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mariadb://127.0.0.1:3306/starcomparadb?useSSL=false&amp;allowPublicKeyRetrieval=true</property>
+        <property name="hibernate.connection.username">root</property>
+        
+        <!-- SUSTITUYE ESTO POR TU CONTRASEÑA REAL (o déjalo vacío si no usas contraseña) -->
+        <property name="hibernate.connection.password">alumno</property>
+
+        <!-- Dialecto y Logs -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MariaDBDialect</property>
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Registro de Entidades -->
+        <mapping class="com.starcompara.model.Categoria"/>
+        <mapping class="com.starcompara.model.Producto"/>
+        <mapping class="com.starcompara.model.Tienda"/>
+        <mapping class="com.starcompara.model.Oferta"/>
+        <mapping class="com.starcompara.model.Usuario"/>
+        <mapping class="com.starcompara.model.Pedido"/>
+        <mapping class="com.starcompara.model.LineaPedido"/>
+    </session-factory>
+</hibernate-configuration>
