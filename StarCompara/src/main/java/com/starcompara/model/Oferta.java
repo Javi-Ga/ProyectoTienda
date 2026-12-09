@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "ofertas", uniqueConstraints = {
-    @UniqueConstraint(name = "uk_producto_tienda", columnNames = {"producto_id", "tienda_id"})
+        @UniqueConstraint(name = "uk_producto_tienda", columnNames = { "producto_id", "tienda_id" })
 })
 public class Oferta {
     @Id
@@ -32,20 +32,62 @@ public class Oferta {
     @Column(nullable = false)
     private Long version;
 
-    public Oferta() {}
+    public Oferta() {
+    }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public Producto getProducto() { return producto; }
-    public void setProducto(Producto producto) { this.producto = producto; }
-    public Tienda getTienda() { return tienda; }
-    public void setTienda(Tienda tienda) { this.tienda = tienda; }
-    public Double getPrecio() { return precio; }
-    public void setPrecio(Double precio) { this.precio = precio; }
-    public Integer getStock() { return stock; }
-    public void setStock(Integer stock) { this.stock = stock; }
-    public String getUrlOferta() { return urlOferta; }
-    public void setUrlOferta(String urlOferta) { this.urlOferta = urlOferta; }
-    public Long getVersion() { return version; }
-    public void setVersion(Long version) { this.version = version; }
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Producto getProducto() {
+        return producto;
+    }
+
+    public void setProducto(Producto producto) {
+        this.producto = producto;
+    }
+
+    public Tienda getTienda() {
+        return tienda;
+    }
+
+    public void setTienda(Tienda tienda) {
+        this.tienda = tienda;
+    }
+
+    public Double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(Double precio) {
+        this.precio = precio;
+    }
+
+    public Integer getStock() {
+        return stock;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
+    }
+
+    public String getUrlOferta() {
+        return urlOferta;
+    }
+
+    public void setUrlOferta(String urlOferta) {
+        this.urlOferta = urlOferta;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
 }
