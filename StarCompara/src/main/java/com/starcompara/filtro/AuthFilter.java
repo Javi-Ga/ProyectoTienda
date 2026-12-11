@@ -1,7 +1,11 @@
 package com.starcompara.filtro;
 
 import com.starcompara.model.Usuario;
-import jakarta.servlet.*;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -15,24 +19,20 @@ public class AuthFilter implements Filter {
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
             throws IOException, ServletException {
-
         HttpServletRequest request = (HttpServletRequest) req;
         HttpServletResponse response = (HttpServletResponse) res;
-        HttpSession session = request.getSession(false);
 
-        Usuario usuario = (session != null) ? (Usuario) session.getAttribute("usuarioLogueado") : null;
+        HttpSession session = request.getSession(false);
+        Usuario usuario = (session == null) ? null : (Usuario) session.getAttribute("usuario");
 
         if (usuario == null) {
+            // No hay sesión iniciada -> al login
             response.sendRedirect(request.getContextPath() + "/login");
-            return;
+        } else if (usuario.getRol() != Usuario.Rol.ADMIN) {
+            // Hay sesión pero no es ADMIN -> prohibido
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+        } else {
+            chain.doFilter(request, response);
         }
-
-        if (!"ADMIN".equals(usuario.getRol().name())) { // Si getRol() devuelve String, usa
-                                                        // "ADMIN".equals(usuario.getRol())
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Acceso denegado: requiere rol ADMIN");
-            return;
-        }
-
-        chain.doFilter(request, response);
     }
 }
