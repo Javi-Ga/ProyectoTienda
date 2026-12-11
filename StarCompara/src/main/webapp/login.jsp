@@ -1,40 +1,16 @@
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.*;
-import java.io.IOException;
-
-@WebServlet("/login")
-public class Login extends HttpServlet {
-
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-
-        String username = request.getParameter("username");
-        String password = request.getParameter("password");
-
-        // 1. Buscar el hash de la contraseña del usuario en tu base de datos
-        String storedHash = usuarioDAO.obtenerHashPorUsuario(username);
-
-        // 2. Validar credenciales
-        if (storedHash != null && PasswordUtil.checkPassword(password, storedHash)) {
-
-            // Prevenir Session Fixation: invalidar sesión anterior si existe
-            HttpSession oldSession = request.getSession(false);
-            if (oldSession != null) {
-                oldSession.invalidate();
-            }
-
-            // Crear nueva sesión y guardar datos mínimos del usuario
-            HttpSession newSession = request.getSession(true);
-            newSession.setAttribute("usuario", username);
-            newSession.setMaxInactiveInterval(30 * 60); // Expira en 30 minutos
-
-            response.sendRedirect("panel.jsp");
-        } else {
-            // Mensaje genérico para no revelar si falló el usuario o la clave
-            request.setAttribute("error", "Credenciales inválidas");
-            request.getRequestDispatcher("login.jsp").forward(request, response);
-        }
-    }
-}
+<%@ page contentType="text/html;charset=UTF-8" %>
+<html>
+<head><title>Login</title></head>
+<body>
+<h2>Iniciar sesión</h2>
+<% if (request.getAttribute("error") != null) { %>
+<p style="color:red"><%= request.getAttribute("error") %></p>
+<% } %>
+<form action="<%= request.getContextPath() %>/login" method="post">
+    Email: <input type="email" name="email" required><br>
+    Contraseña: <input type="password" name="password" required><br>
+    <button type="submit">Entrar</button>
+</form>
+<a href="<%= request.getContextPath() %>/registro">Crear cuenta</a>
+</body>
+</html>
