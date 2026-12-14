@@ -6,7 +6,11 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 public class UsuarioDAO {
-
+    //Necesito esto este metodo busca en la ases de datos
+    // el usuario con su string hash de contraseña.
+    public String obtenerHashPorUsuario(String usuario){
+        return "";
+    }
     public Usuario buscarPorEmail(String email) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             return session.createQuery(
