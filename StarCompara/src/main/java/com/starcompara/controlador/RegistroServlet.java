@@ -2,6 +2,7 @@ package com.starcompara.controlador;
 
 import com.starcompara.dao.UsuarioDAO;
 import com.starcompara.model.Usuario;
+import com.starcompara.util.PasswordUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -17,21 +18,26 @@ public class RegistroServlet extends HttpServlet {
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         request.getRequestDispatcher("/registro.jsp").forward(request, response);
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
         String nombre = request.getParameter("nombre");
         String email = request.getParameter("email");
-        String password = request.getParameter("password");
+        String password = request.getParameter("password"); // Llega en texto plano
 
-        if (nombre == null || nombre.isBlank() || email == null || email.isBlank()
-                || password == null || password.isBlank()) {
+        Usuario nuevoUsuario = new Usuario();
+        nuevoUsuario.setEmail(email);
+        nuevoUsuario.setPassword(PasswordUtil.encriptar(password)); // <-- AQUÍ SE ENCRIPTA
+
+        UsuarioDAO usuarioDAO = new UsuarioDAO();
+        usuarioDAO.registrar(nuevoUsuario);
+
+
+        if (nombre == null || nombre.isBlank() || email == null || email.isBlank() || password == null || password.isBlank()) {
             request.setAttribute("error", "Rellena todos los campos");
             request.getRequestDispatcher("/registro.jsp").forward(request, response);
             return;

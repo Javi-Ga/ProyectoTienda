@@ -2,6 +2,7 @@ package com.starcompara.controlador;
 
 import com.starcompara.dao.UsuarioDAO;
 import com.starcompara.model.Usuario;
+import com.starcompara.util.PasswordUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -31,6 +32,14 @@ public class LoginServlet extends HttpServlet {
         String password = request.getParameter("password");
 
         Usuario usuario = (email == null) ? null : usuarioDAO.buscarPorEmail(email);
+
+// 2. Verificas con PasswordUtil (NUNCA desencriptes ni uses .equals)
+        if (usuario != null && PasswordUtil.verificar(password, usuario.getPassword())) {
+            // ¡Login correcto!
+        } else {
+            // Contraseña incorrecta
+        }
+
 
         if (usuario != null && password != null && BCrypt.checkpw(password, usuario.getPassword())) {
             HttpSession session = request.getSession();

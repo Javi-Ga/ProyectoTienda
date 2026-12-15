@@ -51,15 +51,15 @@ public class OfertaDAO {
     }
 
     public void guardar(Oferta oferta) {
-        Transaction tx = null;
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            tx = session.beginTransaction();
-            session.persist(oferta);
-            tx.commit();
-        } catch (Exception e) {
-            if (tx != null && tx.isActive()) tx.rollback();
-            throw e;
-        }
+//        Transaction tx = null;
+//        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+//            tx = session.beginTransaction();
+//            session.persist(oferta);
+//            tx.commit();
+//        } catch (Exception e) {
+//            if (tx != null && tx.isActive()) tx.rollback();
+//            throw e;
+//        }
     }
 
     public void actualizar(Oferta oferta) {

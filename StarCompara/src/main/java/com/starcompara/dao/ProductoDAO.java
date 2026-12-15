@@ -67,14 +67,14 @@ public class ProductoDAO {
     }
 
     public void guardar(Producto producto) {
-        Transaction tx = null;
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            tx = session.beginTransaction();
-            session.persist(producto);
-            tx.commit();
-        } catch (Exception e) {
-            if (tx != null && tx.isActive()) tx.rollback();
-            throw e;
-        }
+//        Transaction tx = null;
+//        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+//            tx = session.beginTransaction();
+//            session.persist(producto);
+//            tx.commit();
+//        } catch (Exception e) {
+//            if (tx != null && tx.isActive()) tx.rollback();
+//            throw e;
+//        }
     }
 }
