@@ -37,7 +37,7 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute("usuario", usuario); // usuario autenticado en sesión
 
             if (usuario.getRol() == Usuario.Rol.ADMIN) {
-                response.sendRedirect(request.getContextPath() + "/admin/");
+                response.sendRedirect(request.getContextPath() + "/admin/ofertas");
             } else {
                 response.sendRedirect(request.getContextPath() + "/");
             }

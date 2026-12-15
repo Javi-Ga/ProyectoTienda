@@ -1,6 +1,7 @@
 package com.starcompara.model;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "ofertas", uniqueConstraints = {
@@ -19,8 +20,8 @@ public class Oferta {
     @JoinColumn(name = "tienda_id", nullable = false)
     private Tienda tienda;
 
-    @Column(nullable = false)
-    private Double precio;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal precio;
 
     @Column(nullable = false)
     private Integer stock;
@@ -59,11 +60,11 @@ public class Oferta {
         this.tienda = tienda;
     }
 
-    public Double getPrecio() {
+    public BigDecimal getPrecio() {
         return precio;
     }
 
-    public void setPrecio(Double precio) {
+    public void setPrecio(BigDecimal precio) {
         this.precio = precio;
     }
 

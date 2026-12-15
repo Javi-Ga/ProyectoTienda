@@ -35,7 +35,7 @@ public class CarritoServlet extends HttpServlet {
                 int cantidad = entry.getValue();
                 itemsDetalle.put(oferta, cantidad);
 
-                BigDecimal precio = BigDecimal.valueOf(oferta.getPrecio());
+                BigDecimal precio = oferta.getPrecio();
                 total = total.add(precio.multiply(BigDecimal.valueOf(cantidad)));
             }
         }

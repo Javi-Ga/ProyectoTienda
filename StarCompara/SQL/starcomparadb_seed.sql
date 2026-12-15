@@ -2,7 +2,7 @@
 -- StarCompara - Esquema original + Datos de prueba (seed data)
 -- Contraseña de ejemplo para los usuarios (hash BCrypt): 123456 (reemplazar por hash real de jBCrypt)
 -- =============================================================================
-DROP DATABASE starcomparadb; 
+DROP DATABASE IF EXISTS starcomparadb;
 CREATE DATABASE starcomparadb
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;

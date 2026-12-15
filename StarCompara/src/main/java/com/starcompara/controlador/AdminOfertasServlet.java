@@ -88,7 +88,7 @@ public class AdminOfertasServlet extends HttpServlet {
                     Oferta nueva = new Oferta();
                     nueva.setProducto(producto);
                     nueva.setTienda(miTienda);
-                    nueva.setPrecio(precio.doubleValue());
+                    nueva.setPrecio(precio);
                     nueva.setStock(stock);
                     nueva.setUrlOferta(urlOferta);
 
@@ -108,7 +108,7 @@ public class AdminOfertasServlet extends HttpServlet {
                     return;
                 }
 
-                oferta.setPrecio(precio.doubleValue());
+                oferta.setPrecio(precio);
                 oferta.setStock(stock);
                 oferta.setUrlOferta(urlOferta);
 
@@ -138,7 +138,7 @@ public class AdminOfertasServlet extends HttpServlet {
     private Usuario obtenerAdminLogueado(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) return null;
-        return (Usuario) session.getAttribute("usuarioLogueado");
+        return (Usuario) session.getAttribute("usuario");
     }
 
     private Long parseLong(String valor) {

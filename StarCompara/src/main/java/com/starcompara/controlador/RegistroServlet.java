@@ -26,29 +26,31 @@ public class RegistroServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
+
         String nombre = request.getParameter("nombre");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
         if (nombre == null || nombre.isBlank() || email == null || email.isBlank()
                 || password == null || password.isBlank()) {
-            request.setAttribute("error", "Rellena todos los campos");
+            request.setAttribute("error", "Todos los campos son obligatorios.");
             request.getRequestDispatcher("/registro.jsp").forward(request, response);
             return;
         }
 
-        if (usuarioDAO.existeEmail(email)) {
-            request.setAttribute("error", "Ese email ya está registrado");
+        if (usuarioDAO.buscarPorEmail(email.trim()) != null) {
+            request.setAttribute("error", "Ese correo electrónico ya está registrado.");
             request.getRequestDispatcher("/registro.jsp").forward(request, response);
             return;
         }
 
-        Usuario usuario = new Usuario();
-        usuario.setNombre(nombre);
-        usuario.setEmail(email);
-        usuario.setPassword(BCrypt.hashpw(password, BCrypt.gensalt())); // contraseña cifrada
-        usuario.setRol(Usuario.Rol.CLIENTE);
-        usuarioDAO.registrar(usuario);
+        Usuario nuevo = new Usuario();
+        nuevo.setNombre(nombre.trim());
+        nuevo.setEmail(email.trim());
+        nuevo.setPassword(BCrypt.hashpw(password, BCrypt.gensalt()));
+        nuevo.setRol(Usuario.Rol.CLIENTE);
+
+        usuarioDAO.guardar(nuevo);
 
         response.sendRedirect(request.getContextPath() + "/login");
     }

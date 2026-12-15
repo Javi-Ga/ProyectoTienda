@@ -55,7 +55,7 @@
             <c:if test="${not empty ofertaEditar}">
                 <a href="${pageContext.request.contextPath}/admin/ofertas">Cancelar</a>
             </c:if>
-        </form>x
+        </form>
     </fieldset>
 
     <h2>Mis Ofertas Publicadas</h2>
