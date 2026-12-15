@@ -42,23 +42,4 @@ public class UsuarioDAO {
             throw e;
         }
     }
-
-public void guardar(Usuario usuario) {
-    Transaction tx = null;
-    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-        tx = session.beginTransaction();
-        session.persist(usuario);
-        tx.commit();
-    } catch (Exception e) {
-        if (tx != null) tx.rollback();
-        throw e;
-    }
-}
-
-public List<Usuario> listarTodos() {
-    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-        return session.createQuery("FROM Usuario ORDER BY id DESC", Usuario.class).list();
-    }
-}
-
 }
