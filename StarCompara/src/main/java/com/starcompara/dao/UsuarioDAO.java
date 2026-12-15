@@ -4,6 +4,7 @@ import com.starcompara.config.HibernateUtil;
 import com.starcompara.model.Usuario;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import java.util.List;
 
 public class UsuarioDAO {
 
