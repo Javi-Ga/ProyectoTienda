@@ -35,7 +35,7 @@ public class LoginServlet extends HttpServlet {
 
 // 2. Verificas con PasswordUtil (NUNCA desencriptes ni uses .equals)
         if (usuario != null && PasswordUtil.verificar(password, usuario.getPassword())) {
-            // ¡Login correcto!
+
         } else {
             // Contraseña incorrecta
         }
